@@ -34,49 +34,48 @@ jobs:
       GH_CPU_ARCH: ${{ matrix.arch }}
       GH_CPU_OS: win32
     steps:
-      - name: Checkout source and submodules
+      - name: Checkout XashXT-FWGS and upstream submodules
         uses: actions/checkout@v6
         with:
           submodules: recursive
 
-      - name: Verify Windows build files
+      - name: Verify upstream Windows build files
         shell: bash
         run: |
-          required=(
-            "scripts/gha/deps_win32.sh"
-            "scripts/lib.sh"
-            "waf.bat"
-          )
-          missing=()
+          cd upstream/xash3d-fwgs
+          required=(scripts/gha/deps_win32.sh scripts/lib.sh waf.bat wscript)
           for path in "${required[@]}"; do
             if [[ ! -f "$path" ]]; then
-              missing+=("$path")
+              echo "::error::Missing upstream build file: $path"
+              exit 1
             fi
           done
-          if (( ${#missing[@]} )); then
-            echo "Windows CI is staged; import the FWGS source tree first."
-            printf 'Missing: %s\\n' "${missing[@]}"
-            exit 1
-          fi
 
       - name: Install Windows build dependencies
         shell: bash
-        run: bash scripts/gha/deps_win32.sh
+        run: |
+          cd upstream/xash3d-fwgs
+          export GITHUB_WORKSPACE="$PWD"
+          bash scripts/gha/deps_win32.sh
 
       - name: Configure MSVC build
         shell: bash
-        run: ./waf.bat configure -s SDL2_VC -T release --enable-utils --enable-tests --enable-lto --enable-msvcdeps --enable-tui ${{ matrix.waf_bits }}
+        run: |
+          cd upstream/xash3d-fwgs
+          ./waf.bat configure -s SDL2_VC -T release --enable-utils --enable-tests --enable-lto --enable-msvcdeps --enable-tui ${{ matrix.waf_bits }}
 
       - name: Build engine
         shell: bash
-        run: ./waf.bat build
+        run: |
+          cd upstream/xash3d-fwgs
+          ./waf.bat build
 
       - name: Upload Windows build output
         uses: actions/upload-artifact@v7
         with:
           name: xashxt-fwgs-windows-${{ matrix.arch }}
           path: |
-            build/**/*.exe
-            build/**/*.dll
+            upstream/xash3d-fwgs/build/**/*.exe
+            upstream/xash3d-fwgs/build/**/*.dll
           if-no-files-found: warn
           retention-days: 14
