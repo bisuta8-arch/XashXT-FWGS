@@ -19,7 +19,7 @@ This commit is a recorded starting reference, not yet imported into this reposit
 
 GitHub Actions workflows are provided for:
 
-- Android APK build (`.github/workflows/android-ci.yml`).
+- Android APK build (`.github/workflows/android-ci.yml`), with an explicit check that 32-bit ARM and x86 libraries are packaged.
 - Native Linux C/C++ build (`.github/workflows/c-cpp.yml`).
 - Windows x86 (i386, 32-bit) and x64 (amd64, 64-bit) MSVC builds (`.github/workflows/windows-ci.yml`).
 
