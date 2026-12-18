@@ -14,13 +14,13 @@ concurrency:
 
 jobs:
   android:
-    name: Build Android APK
+    name: Build Android APK (ARM32/ARM64 + x86)
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     env:
       SDL_VERSION: "2.32.10"
       FFMPEG_VERSION: "9.0"
-      GH_CPU_ARCH: multiarch
+      GH_CPU_ARCH: multiarch # Includes 32-bit armeabi-v7a and x86 in the upstream dependency setup
       GH_CPU_OS: android
     steps:
       - name: Checkout source and submodules
