@@ -1,0 +1,62 @@
+name: Android CI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  android:
+    name: Build Android APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      SDL_VERSION: "2.32.10"
+      FFMPEG_VERSION: "9.0"
+      GH_CPU_ARCH: multiarch
+      GH_CPU_OS: android
+    steps:
+      - name: Checkout source and submodules
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Check Android build sources are present
+        shell: bash
+        run: |
+          required=(
+            "scripts/gha/deps_android.sh"
+            "scripts/gha/build_android.sh"
+            "scripts/lib.sh"
+            "android/gradlew"
+          )
+          missing=()
+          for path in "${required[@]}"; do
+            if [[ ! -f "$path" ]]; then
+              missing+=("$path")
+            fi
+          done
+          if (( ${#missing[@]} )); then
+            printf 'Android CI is staged but the FWGS source tree is not imported yet. Missing files:\n'
+            printf ' - %s\n' "${missing[@]}"
+            exit 1
+          fi
+
+      - name: Install Android dependencies
+        run: bash scripts/gha/deps_android.sh
+
+      - name: Build Android APK
+        run: bash scripts/gha/build_android.sh
+
+      - name: Upload Android artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: xashxt-fwgs-android
+          path: artifacts/*
+          if-no-files-found: error
+          retention-days: 14
