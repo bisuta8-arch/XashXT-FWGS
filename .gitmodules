@@ -1,0 +1,3 @@
+[submodule "upstream/xash3d-fwgs"]
+	path = upstream/xash3d-fwgs
+	url = https://github.com/FWGS/xash3d-fwgs.git
