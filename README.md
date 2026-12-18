@@ -12,10 +12,20 @@ This commit is a recorded starting reference, not yet imported into this reposit
 
 ## Target platforms
 
-- Windows
+- Windows x86 (32-bit) and x64 (64-bit)
 - Android
 
-## Continuous integration\n\nGitHub Actions workflows are provided for:\n\n- Android APK build (`android-ci.yml`).\n- Native Linux C/C++ build (`c-cpp.yml`).\n- Windows x64 MSVC build (`windows-ci.yml`).\n\nThe upstream FWGS engine uses Waf as its native build system; a generic Make-based build is not enabled because the upstream source does not provide a root Makefile. The workflows require the FWGS source tree and its build scripts to be imported before compilation can pass.\n\n## Modernization principles
+## Continuous integration
+
+GitHub Actions workflows are provided for:
+
+- Android APK build (`.github/workflows/android-ci.yml`).
+- Native Linux C/C++ build (`.github/workflows/c-cpp.yml`).
+- Windows x86 (i386) and x64 (amd64) MSVC builds (`.github/workflows/windows-ci.yml`).
+
+The upstream FWGS engine uses Waf as its native build system; a generic Make-based build is not enabled because the upstream source does not provide a root Makefile. The workflows require the FWGS source tree and its build scripts to be imported before compilation can pass.
+
+## Modernization principles
 
 - Start from the current FWGS architecture rather than copying the legacy XashXT engine wholesale.
 - Port XashXT-specific features selectively after checking API and renderer compatibility.
@@ -36,5 +46,5 @@ This commit is a recorded starting reference, not yet imported into this reposit
 - [x] Create the project repository.
 - [x] Record the FWGS upstream baseline reference.
 - [ ] Import the FWGS source tree and required submodules with Git history.
-- [ ] Establish clean Windows and Android builds.
+- [ ] Establish clean Windows x86/x64 and Android builds.
 - [ ] Port selected XashXT features in isolated commits.
