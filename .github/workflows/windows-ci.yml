@@ -1,0 +1,72 @@
+name: Windows CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows:
+    name: Windows x64 (MSVC / Waf)
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      SDL_VERSION: "2.32.10"
+      FFMPEG_VERSION: "9.0"
+      YY_THUNKS_VERSION: "v1.2.1"
+      GH_CPU_ARCH: amd64
+      GH_CPU_OS: win32
+    steps:
+      - name: Checkout source and submodules
+        uses: actions/checkout@v6
+        with:
+          submodules: recursive
+
+      - name: Verify Windows build files
+        shell: bash
+        run: |
+          required=(
+            "scripts/gha/deps_win32.sh"
+            "scripts/lib.sh"
+            "waf.bat"
+          )
+          missing=()
+          for path in "${required[@]}"; do
+            if [[ ! -f "$path" ]]; then
+              missing+=("$path")
+            fi
+          done
+          if (( ${#missing[@]} )); then
+            echo "Windows CI is staged; import the FWGS source tree first."
+            printf 'Missing: %s\n' "${missing[@]}"
+            exit 1
+          fi
+
+      - name: Install Windows build dependencies
+        shell: bash
+        run: bash scripts/gha/deps_win32.sh
+
+      - name: Configure MSVC build
+        shell: bash
+        run: ./waf.bat configure -s SDL2_VC -T release --enable-utils --enable-tests --enable-lto --enable-msvcdeps --enable-tui -8
+
+      - name: Build engine
+        shell: bash
+        run: ./waf.bat build
+
+      - name: Upload Windows build output
+        uses: actions/upload-artifact@v7
+        with:
+          name: xashxt-fwgs-windows-x64
+          path: |
+            build/**/*.exe
+            build/**/*.dll
+          if-no-files-found: warn
+          retention-days: 14
