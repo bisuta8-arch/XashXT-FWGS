@@ -20,45 +20,44 @@ jobs:
     env:
       SDL_VERSION: "2.32.10"
       FFMPEG_VERSION: "9.0"
-      GH_CPU_ARCH: multiarch # Includes 32-bit armeabi-v7a and x86 in the upstream dependency setup
+      GH_CPU_ARCH: multiarch
       GH_CPU_OS: android
     steps:
-      - name: Checkout source and submodules
+      - name: Checkout XashXT-FWGS and upstream submodules
         uses: actions/checkout@v6
         with:
           submodules: recursive
 
-      - name: Check Android build sources are present
+      - name: Verify upstream Android sources
         shell: bash
         run: |
-          required=(
-            "scripts/gha/deps_android.sh"
-            "scripts/gha/build_android.sh"
-            "scripts/lib.sh"
-            "android/gradlew"
-          )
-          missing=()
+          cd upstream/xash3d-fwgs
+          required=(scripts/gha/deps_android.sh scripts/gha/build_android.sh scripts/lib.sh android/gradlew)
           for path in "${required[@]}"; do
             if [[ ! -f "$path" ]]; then
-              missing+=("$path")
+              echo "::error::Missing upstream build file: $path"
+              exit 1
             fi
           done
-          if (( ${#missing[@]} )); then
-            printf 'Android CI is staged but the FWGS source tree is not imported yet. Missing files:\n'
-            printf ' - %s\n' "${missing[@]}"
-            exit 1
-          fi
 
       - name: Install Android dependencies
-        run: bash scripts/gha/deps_android.sh
+        shell: bash
+        run: |
+          cd upstream/xash3d-fwgs
+          export GITHUB_WORKSPACE="$PWD"
+          bash scripts/gha/deps_android.sh
 
       - name: Build Android APK
-        run: bash scripts/gha/build_android.sh
+        shell: bash
+        run: |
+          cd upstream/xash3d-fwgs
+          export GITHUB_WORKSPACE="$PWD"
+          bash scripts/gha/build_android.sh
 
       - name: Verify 32-bit Android ABIs
         shell: bash
         run: |
-          apk="artifacts/xash3d-fwgs-android.apk"
+          apk="upstream/xash3d-fwgs/artifacts/xash3d-fwgs-android.apk"
           test -f "$apk"
           apk_entries="$(unzip -Z1 "$apk")"
           for abi in armeabi-v7a x86; do
@@ -73,6 +72,6 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: xashxt-fwgs-android
-          path: artifacts/*
+          path: upstream/xash3d-fwgs/artifacts/*
           if-no-files-found: error
           retention-days: 14
