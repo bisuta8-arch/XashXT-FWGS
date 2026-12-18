@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - name: Checkout source and submodules
+      - name: Checkout XashXT-FWGS and upstream submodules
         uses: actions/checkout@v6
         with:
           submodules: recursive
@@ -38,16 +38,16 @@ jobs:
             libopusfile-dev \
             libogg-dev
 
-      - name: Check build system
+      - name: Verify upstream Waf build system
         shell: bash
         run: |
-          if [[ ! -f ./waf ]]; then
-            echo "::error::The FWGS source tree (including ./waf) has not been imported yet."
-            exit 1
-          fi
+          test -f upstream/xash3d-fwgs/waf
+          test -f upstream/xash3d-fwgs/wscript
 
       - name: Configure
+        working-directory: upstream/xash3d-fwgs
         run: python3 ./waf configure -8
 
       - name: Build
+        working-directory: upstream/xash3d-fwgs
         run: python3 ./waf build -j2
