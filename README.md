@@ -17,9 +17,9 @@ XashXT-FWGS/
 
 ## Upstream baseline
 
-- Repository: https://github.com/FWGS/xash3d-fwgs
+- Repository: https://github.com/bisuta8-arch/xash3d-fwgs
 - Branch: `master`
-- Pinned commit: `8bf7e770d8ca5d78392c5f7543dfbbd4a390ad3c`
+- Pinned commit: `8fac845704e3b04aff6cc195f482792e5fddac01`
 
 The upstream source is connected at `upstream/xash3d-fwgs` as a Git submodule. This preserves the upstream repository history and its own submodule graph rather than copying a ZIP archive. GitHub Actions checks out the pinned source recursively before building.
 
@@ -67,7 +67,7 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
 ## Current status
 
 - [x] Create the XashXT-FWGS project repository.
-- [x] Pin the current FWGS upstream source as a Git submodule.
+- [x] Pin the maintained FWGS fork as a Git submodule.
 - [x] Update Android, Windows and Linux CI to build from the pinned source tree.
 - [ ] Run and validate the first complete platform builds.
 - [ ] Port selected XashXT features after the baseline builds are clean.
