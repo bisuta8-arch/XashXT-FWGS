@@ -14,14 +14,24 @@ concurrency:
 
 jobs:
   windows:
-    name: Windows x64 (MSVC / Waf)
-    runs-on: windows-latest
+    name: Windows ${{ matrix.arch }} (MSVC / Waf)
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            arch: amd64
+            waf_bits: "-8"
+          - os: windows-2022
+            arch: i386
+            waf_bits: ""
     env:
       SDL_VERSION: "2.32.10"
       FFMPEG_VERSION: "9.0"
       YY_THUNKS_VERSION: "v1.2.1"
-      GH_CPU_ARCH: amd64
+      GH_CPU_ARCH: ${{ matrix.arch }}
       GH_CPU_OS: win32
     steps:
       - name: Checkout source and submodules
@@ -45,7 +55,7 @@ jobs:
           done
           if (( ${#missing[@]} )); then
             echo "Windows CI is staged; import the FWGS source tree first."
-            printf 'Missing: %s\n' "${missing[@]}"
+            printf 'Missing: %s\\n' "${missing[@]}"
             exit 1
           fi
 
@@ -55,7 +65,7 @@ jobs:
 
       - name: Configure MSVC build
         shell: bash
-        run: ./waf.bat configure -s SDL2_VC -T release --enable-utils --enable-tests --enable-lto --enable-msvcdeps --enable-tui -8
+        run: ./waf.bat configure -s SDL2_VC -T release --enable-utils --enable-tests --enable-lto --enable-msvcdeps --enable-tui ${{ matrix.waf_bits }}
 
       - name: Build engine
         shell: bash
@@ -64,7 +74,7 @@ jobs:
       - name: Upload Windows build output
         uses: actions/upload-artifact@v7
         with:
-          name: xashxt-fwgs-windows-x64
+          name: xashxt-fwgs-windows-${{ matrix.arch }}
           path: |
             build/**/*.exe
             build/**/*.dll
