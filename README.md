@@ -1,23 +1,40 @@
 # XashXT-FWGS
 
-A modernization workspace for the XashXT engine, using Xash3D FWGS as the compatibility and renderer reference.
+A fresh XashXT modernization project built on the current Xash3D FWGS engine, with selected XashXT features to be ported as compatible, independently reviewed changes.
+
+## Upstream baseline
+
+- Repository: https://github.com/FWGS/xash3d-fwgs
+- Upstream branch: `master`
+- Upstream commit observed during project setup: `8bf7e770d8ca5d78392c5f7543dfbbd4a390ad3c`
+
+This commit is a recorded starting reference, not yet imported into this repository. Re-check the upstream branch before importing so the baseline is current at integration time.
 
 ## Target platforms
 
 - Windows
 - Android
 
-## Modernization goals
+## Modernization principles
 
-- Establish a clean, buildable baseline before integrating changes.
-- Preserve compatibility with existing Xash3D/XashXT game content and APIs.
-- Improve renderer and GLSL shader paths with capability-aware fallbacks.
-- Keep platform-specific build and runtime changes isolated where practical.
+- Start from the current FWGS architecture rather than copying the legacy XashXT engine wholesale.
+- Port XashXT-specific features selectively after checking API and renderer compatibility.
+- Preserve existing GoldSrc/Xash3D game and mod compatibility.
+- Keep renderer features capability-aware, with fallbacks for OpenGL, GLES and older devices.
+- Validate Windows and Android builds independently.
 
-## Development approach
+## Planned renderer work
 
-Changes should be integrated incrementally and validated on Windows and Android. Renderer features must retain a fallback path for devices or drivers that do not support the required graphics capabilities.
+- GLSL shader modernization and robust shader capability detection.
+- Studio model lighting: Lambert, dynamic lights and environment lighting.
+- Optional gloss/specular maps using the `*_gloss.tga` material convention.
+- Improved water surface relief and shading.
+- Experimental advanced rendering paths only behind explicit capability checks and fallback modes.
 
 ## Status
 
-Repository initialization and baseline import are pending. No engine source has been imported yet.
+- [x] Create the project repository.
+- [x] Record the FWGS upstream baseline reference.
+- [ ] Import the FWGS source tree and required submodules with Git history.
+- [ ] Establish clean Windows and Android builds.
+- [ ] Port selected XashXT features in isolated commits.
