@@ -15,7 +15,7 @@ This commit is a recorded starting reference, not yet imported into this reposit
 - Windows
 - Android
 
-## Modernization principles
+## Continuous integration\n\nGitHub Actions workflows are provided for:\n\n- Android APK build (`android-ci.yml`).\n- Native Linux C/C++ build (`c-cpp.yml`).\n- Windows x64 MSVC build (`windows-ci.yml`).\n\nThe upstream FWGS engine uses Waf as its native build system; a generic Make-based build is not enabled because the upstream source does not provide a root Makefile. The workflows require the FWGS source tree and its build scripts to be imported before compilation can pass.\n\n## Modernization principles
 
 - Start from the current FWGS architecture rather than copying the legacy XashXT engine wholesale.
 - Port XashXT-specific features selectively after checking API and renderer compatibility.
