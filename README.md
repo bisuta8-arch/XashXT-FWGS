@@ -12,8 +12,8 @@ This commit is a recorded starting reference, not yet imported into this reposit
 
 ## Target platforms
 
-- Windows x86 (32-bit) and x64 (64-bit)
-- Android
+- Windows x86 (i386, 32-bit) and x64 (amd64, 64-bit)
+- Android ARM32 (`armeabi-v7a`) and x86 (32-bit), plus ARM64 (`arm64-v8a`); final APK ABI packaging is determined by the imported Gradle/native build configuration
 
 ## Continuous integration
 
@@ -21,7 +21,7 @@ GitHub Actions workflows are provided for:
 
 - Android APK build (`.github/workflows/android-ci.yml`).
 - Native Linux C/C++ build (`.github/workflows/c-cpp.yml`).
-- Windows x86 (i386) and x64 (amd64) MSVC builds (`.github/workflows/windows-ci.yml`).
+- Windows x86 (i386, 32-bit) and x64 (amd64, 64-bit) MSVC builds (`.github/workflows/windows-ci.yml`).
 
 The upstream FWGS engine uses Waf as its native build system; a generic Make-based build is not enabled because the upstream source does not provide a root Makefile. The workflows require the FWGS source tree and its build scripts to be imported before compilation can pass.
 
