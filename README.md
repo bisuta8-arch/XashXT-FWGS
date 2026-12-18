@@ -1,50 +1,77 @@
 # XashXT-FWGS
 
-A fresh XashXT modernization project built on the current Xash3D FWGS engine, with selected XashXT features to be ported as compatible, independently reviewed changes.
+A cross-platform XashXT modernization workspace based on the current Xash3D FWGS engine. The upstream engine is kept as a pinned Git submodule; XashXT-specific renderer and engine changes will be developed as isolated patches on top of that baseline.
+
+## Source layout
+
+The repository keeps project automation and documentation at its root. The complete upstream engine source is checked out here:
+
+```text
+XashXT-FWGS/
+├── .github/workflows/       # Project CI workflows
+├── .gitmodules              # Upstream source declaration
+├── upstream/
+│   └── xash3d-fwgs/         # Pinned FWGS engine source + its submodules
+└── README.md
+```
 
 ## Upstream baseline
 
 - Repository: https://github.com/FWGS/xash3d-fwgs
-- Upstream branch: `master`
-- Upstream commit observed during project setup: `8bf7e770d8ca5d78392c5f7543dfbbd4a390ad3c`
+- Branch: `master`
+- Pinned commit: `8bf7e770d8ca5d78392c5f7543dfbbd4a390ad3c`
 
-This commit is a recorded starting reference, not yet imported into this repository. Re-check the upstream branch before importing so the baseline is current at integration time.
+The upstream source is connected at `upstream/xash3d-fwgs` as a Git submodule. This preserves the upstream repository history and its own submodule graph rather than copying a ZIP archive. GitHub Actions checks out the pinned source recursively before building.
+
+### Clone the complete source
+
+```bash
+git clone https://github.com/bisuta8-arch/XashXT-FWGS.git
+cd XashXT-FWGS
+git submodule update --init --recursive
+```
+
+If the repository was cloned with `--recurse-submodules`, the extra update command is not necessary.
 
 ## Target platforms
 
-- Windows x86 (i386, 32-bit) and x64 (amd64, 64-bit)
-- Android ARM32 (`armeabi-v7a`) and x86 (32-bit), plus ARM64 (`arm64-v8a`); final APK ABI packaging is determined by the imported Gradle/native build configuration
+- Windows x86 (i386, 32-bit) and x64 (amd64, 64-bit).
+- Android ARM32 (`armeabi-v7a`), ARM64 (`arm64-v8a`) and x86 (32-bit).
+- Linux x86/x64 through the upstream Waf build system; the current Linux CI job is x64.
+
+The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI additionally checks that the two 32-bit ABIs are present in the generated APK.
 
 ## Continuous integration
 
-GitHub Actions workflows are provided for:
+- `.github/workflows/android-ci.yml`: builds the Android APK and verifies 32-bit ARM and x86 libraries.
+- `.github/workflows/windows-ci.yml`: builds Windows x86 and x64 with MSVC/Waf.
+- `.github/workflows/c-cpp.yml`: configures and builds the Linux x64 engine with Waf.
 
-- Android APK build (`.github/workflows/android-ci.yml`), with an explicit check that 32-bit ARM and x86 libraries are packaged.
-- Native Linux C/C++ build (`.github/workflows/c-cpp.yml`).
-- Windows x86 (i386, 32-bit) and x64 (amd64, 64-bit) MSVC builds (`.github/workflows/windows-ci.yml`).
+Each workflow checks out this repository and the pinned upstream submodules. Build commands run inside `upstream/xash3d-fwgs`; generated artifacts are uploaded by GitHub Actions.
 
-The upstream FWGS engine uses Waf as its native build system; a generic Make-based build is not enabled because the upstream source does not provide a root Makefile. The workflows require the FWGS source tree and its build scripts to be imported before compilation can pass.
+## Modernization roadmap
 
-## Modernization principles
+1. Establish reproducible upstream builds on Windows, Android and Linux.
+2. Audit the FWGS renderer and public interfaces before porting legacy XashXT code.
+3. Add renderer improvements behind capability checks and compatible fallbacks.
+4. Keep each feature isolated in a reviewable commit and run platform CI.
 
-- Start from the current FWGS architecture rather than copying the legacy XashXT engine wholesale.
-- Port XashXT-specific features selectively after checking API and renderer compatibility.
-- Preserve existing GoldSrc/Xash3D game and mod compatibility.
-- Keep renderer features capability-aware, with fallbacks for OpenGL, GLES and older devices.
-- Validate Windows and Android builds independently.
-
-## Planned renderer work
+### Planned renderer features
 
 - GLSL shader modernization and robust shader capability detection.
-- Studio model lighting: Lambert, dynamic lights and environment lighting.
+- Studio model Lambert lighting, dynamic lights and environment lighting.
 - Optional gloss/specular maps using the `*_gloss.tga` material convention.
 - Improved water surface relief and shading.
-- Experimental advanced rendering paths only behind explicit capability checks and fallback modes.
+- Experimental advanced rendering paths only when supported, with a fallback renderer for older OpenGL/GLES devices.
 
-## Status
+## Current status
 
-- [x] Create the project repository.
-- [x] Record the FWGS upstream baseline reference.
-- [ ] Import the FWGS source tree and required submodules with Git history.
-- [ ] Establish clean Windows x86/x64 and Android builds.
-- [ ] Port selected XashXT features in isolated commits.
+- [x] Create the XashXT-FWGS project repository.
+- [x] Pin the current FWGS upstream source as a Git submodule.
+- [x] Update Android, Windows and Linux CI to build from the pinned source tree.
+- [ ] Run and validate the first complete platform builds.
+- [ ] Port selected XashXT features after the baseline builds are clean.
+
+## Build-system note
+
+The upstream engine uses Waf. Do not assume a root Makefile exists; use the upstream `waf` / `waf.bat` entry points and follow the upstream dependency setup scripts.
