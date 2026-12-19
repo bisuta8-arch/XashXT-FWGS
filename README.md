@@ -19,7 +19,7 @@ XashXT-FWGS/
 
 - Repository: https://github.com/bisuta8-arch/xash3d-fwgs
 - Branch: `feature/xashxt-fwgs-studio-glsl`
-- Pinned commit: `0f7eaebd6e602c218b7d384a46a000bb1505f10a`
+- Pinned commit: `92b183f36bc9ed735c69412fe91125f0e0d2fb74`
 
 The upstream source is connected at `upstream/xash3d-fwgs` as a Git submodule. This preserves the upstream repository history and its own submodule graph rather than copying a ZIP archive. GitHub Actions checks out the pinned source recursively before building.
 
@@ -39,11 +39,11 @@ If the repository was cloned with `--recurse-submodules`, the extra update comma
 - Android ARM32 (`armeabi-v7a`), ARM64 (`arm64-v8a`) and x86 (32-bit).
 - Linux x86/x64 through the upstream Waf build system; the current Linux CI job is x64.
 
-The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI additionally checks that the two 32-bit ABIs are present in the generated APK.
+The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK.
 
 ## Continuous integration
 
-- `.github/workflows/android-ci.yml`: builds the Android APK and verifies 32-bit ARM and x86 libraries.
+- `.github/workflows/android-ci.yml`: builds the Android APK and verifies ARM32, ARM64 and x86 libraries.
 - `.github/workflows/windows-ci.yml`: builds Windows x86 and x64 with MSVC/Waf.
 - `.github/workflows/c-cpp.yml`: configures and builds the Linux x64 engine with Waf.
 
@@ -69,7 +69,7 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
 - [x] Create the XashXT-FWGS project repository.
 - [x] Pin the maintained FWGS fork as a Git submodule.
 - [x] Update Android, Windows and Linux CI to build from the pinned source tree.
-- [ ] Run and validate the first complete platform builds.
+- [x] Run and validate the first complete platform builds.
 - [x] Add an opt-in Studio GLSL draw-submission toggle on supported compatibility-profile contexts; retain the legacy renderer by default.
 - [ ] Complete core-profile Studio modern-API shader loading, matrix/material uniforms, VBO/EBO submission, and full VAO/attribute-state restoration; validate the GLSL path on real GPUs.
 - [ ] Port selected XashXT features after the baseline builds are clean.
