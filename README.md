@@ -19,7 +19,7 @@ XashXT-FWGS/
 
 - Repository: https://github.com/bisuta8-arch/xash3d-fwgs
 - Upstream maintenance branch: `fix/studio-core-texture-state`
-- Pinned commit: `35103b73789c3beeeb5222f2bc316b3275865b47`
+- Pinned commit: `a81e8094892561c23d668bd0731e2827eb536dc7`
 
 The upstream source is connected at `upstream/xash3d-fwgs` as a Git submodule. This preserves the upstream repository history and its own submodule graph rather than copying a ZIP archive. GitHub Actions checks out the pinned source recursively before building.
 
@@ -71,7 +71,7 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
 - [x] Update Android, Windows and Linux CI to build from the pinned source tree.
 - [x] Run and validate the first complete platform builds.
 - [x] Add an opt-in Studio GLSL draw-submission toggle on supported compatibility-profile contexts; retain the legacy renderer by default.
-- [x] Add an initial Core Profile Studio shader, matrix uniforms, streamed VBO/EBO submission, diffuse-texture binding preservation, cached required uniform locations, and Studio mesh buffer-capacity guards.
+- [x] Add an initial Core Profile Studio shader, matrix uniforms, streamed VBO/EBO submission, diffuse-texture binding preservation, cached required uniform locations, Studio mesh buffer-capacity guards, and per-mesh index-range validation.
 - [ ] Complete Core Profile Studio state/lifecycle validation, full material and lighting parity, and runtime tests on real GPUs.
 - [ ] Port selected XashXT features after the baseline builds are clean.
 
