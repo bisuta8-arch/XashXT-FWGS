@@ -18,8 +18,8 @@ XashXT-FWGS/
 ## Upstream baseline
 
 - Repository: https://github.com/bisuta8-arch/xash3d-fwgs
-- Branch: `feature/xashxt-fwgs-studio-glsl`
-- Pinned commit: `92b183f36bc9ed735c69412fe91125f0e0d2fb74`
+- Upstream maintenance branch: `fix/studio-core-texture-state`
+- Pinned commit: `f8e7260aaf45e7b2b56a27a7a86e3161467a49d5`
 
 The upstream source is connected at `upstream/xash3d-fwgs` as a Git submodule. This preserves the upstream repository history and its own submodule graph rather than copying a ZIP archive. GitHub Actions checks out the pinned source recursively before building.
 
@@ -39,7 +39,7 @@ If the repository was cloned with `--recurse-submodules`, the extra update comma
 - Android ARM32 (`armeabi-v7a`), ARM64 (`arm64-v8a`) and x86 (32-bit).
 - Linux x86/x64 through the upstream Waf build system; the current Linux CI job is x64.
 
-The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path also mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, then restores the previous unit-0 binding and active texture unit.
+The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path also mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, then restores the previous unit-0 binding and active texture unit. This is a source-level integration; a successful platform build does not by itself validate rendering on a real Core Profile GPU.
 
 ## Continuous integration
 
@@ -71,8 +71,16 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
 - [x] Update Android, Windows and Linux CI to build from the pinned source tree.
 - [x] Run and validate the first complete platform builds.
 - [x] Add an opt-in Studio GLSL draw-submission toggle on supported compatibility-profile contexts; retain the legacy renderer by default.
-- [ ] Complete core-profile Studio modern-API shader loading, matrix/material uniforms, VBO/EBO submission, and full VAO/attribute-state restoration; validate the GLSL path on real GPUs.
+- [x] Add an initial Core Profile Studio shader, matrix uniforms, streamed VBO/EBO submission, and diffuse-texture binding preservation.
+- [ ] Complete Core Profile Studio state/lifecycle validation, full material and lighting parity, and runtime tests on real GPUs.
 - [ ] Port selected XashXT features after the baseline builds are clean.
+
+### Verified status (2026-12-19)
+
+- Windows i386 and amd64 CI: passed on `90f9079cc53b41a60928fcf767799b129ebedf08`.
+- Linux Waf CI: passed on the same commit.
+- Android APK CI: passed, including `armeabi-v7a`, `arm64-v8a` and `x86` APK ABI checks.
+- Runtime rendering on physical GPUs and matrix/lighting parity are not yet verified.
 
 ## Build-system note
 
