@@ -39,7 +39,7 @@ If the repository was cloned with `--recurse-submodules`, the extra update comma
 - Android ARM32 (`armeabi-v7a`), ARM64 (`arm64-v8a`) and x86 (32-bit).
 - Linux x86/x64 through the upstream Waf build system; the current Linux CI job is x64.
 
-The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, restores the previous unit-0 binding and active texture unit, and caches/validates required shader uniform locations at initialization and reuses cached locations in both Core and compatibility draw paths. This is a source-level integration; a successful platform build does not by itself validate rendering on a real Core Profile GPU.
+The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, restores the previous unit-0 binding and active texture unit, and caches/validates required shader uniform locations at initialization and reuses cached locations in both Core and compatibility draw paths. The Studio mesh submission path checks submodel limits, vertex/index capacities, triangle counts and per-mesh index ranges before drawing. Legacy Lambert, ambient and dynamic-light calculations are already baked into the submitted vertex colors; the Core shader preserves those colors and leaves its optional synthetic directional-light branch disabled. This is a source-level integration; a successful platform build does not by itself validate rendering on a real Core Profile GPU.
 
 ## Continuous integration
 
@@ -59,7 +59,7 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
 ### Planned renderer features
 
 - GLSL shader modernization and robust shader capability detection.
-- Studio model Lambert lighting, dynamic lights and environment lighting.
+- Validation of Core Profile parity for Studio Lambert, ambient and dynamic lighting (the existing CPU lighting path already supplies the vertex colors).
 - Optional gloss/specular maps using the `*_gloss.tga` material convention.
 - Improved water surface relief and shading.
 - Experimental advanced rendering paths only when supported, with a fallback renderer for older OpenGL/GLES devices.
