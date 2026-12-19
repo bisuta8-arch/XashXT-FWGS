@@ -19,7 +19,7 @@ XashXT-FWGS/
 
 - Repository: https://github.com/bisuta8-arch/xash3d-fwgs
 - Upstream maintenance branch: `fix/studio-core-texture-state`
-- Pinned commit: `f8e7260aaf45e7b2b56a27a7a86e3161467a49d5`
+- Pinned commit: `35103b73789c3beeeb5222f2bc316b3275865b47`
 
 The upstream source is connected at `upstream/xash3d-fwgs` as a Git submodule. This preserves the upstream repository history and its own submodule graph rather than copying a ZIP archive. GitHub Actions checks out the pinned source recursively before building.
 
@@ -39,7 +39,7 @@ If the repository was cloned with `--recurse-submodules`, the extra update comma
 - Android ARM32 (`armeabi-v7a`), ARM64 (`arm64-v8a`) and x86 (32-bit).
 - Linux x86/x64 through the upstream Waf build system; the current Linux CI job is x64.
 
-The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, restores the previous unit-0 binding and active texture unit, and caches/validates required shader uniform locations at initialization instead of querying them for every mesh. This is a source-level integration; a successful platform build does not by itself validate rendering on a real Core Profile GPU.
+The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, restores the previous unit-0 binding and active texture unit, and caches/validates required shader uniform locations at initialization and reuses cached locations in both Core and compatibility draw paths. This is a source-level integration; a successful platform build does not by itself validate rendering on a real Core Profile GPU.
 
 ## Continuous integration
 
