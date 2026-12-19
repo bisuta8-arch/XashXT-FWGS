@@ -39,7 +39,7 @@ If the repository was cloned with `--recurse-submodules`, the extra update comma
 - Android ARM32 (`armeabi-v7a`), ARM64 (`arm64-v8a`) and x86 (32-bit).
 - Linux x86/x64 through the upstream Waf build system; the current Linux CI job is x64.
 
-The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, restores the previous unit-0 binding and active texture unit, and caches/validates required shader uniform locations at initialization and reuses cached locations in both Core and compatibility draw paths. The Studio mesh submission path checks submodel limits, vertex/index capacities, triangle counts and per-mesh index ranges before drawing. Legacy Lambert, ambient and dynamic-light calculations are already baked into the submitted vertex colors; the Core shader preserves those colors and leaves its optional synthetic directional-light branch disabled. This is a source-level integration; a successful platform build does not by itself validate rendering on a real Core Profile GPU.
+The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, restores the previous unit-0 binding and active texture unit, and caches/validates required shader uniform locations at initialization. The Studio mesh submission path checks submodel limits, vertex/index capacities, triangle counts and per-mesh index ranges before drawing. The Studio material system currently loads and samples normal, PBR, roughness, specular and gloss images on the CPU; bump-normal lighting and material reflection terms are folded into the per-vertex color array shared by the legacy and Core submission paths. The Core shader currently samples only the diffuse texture and forwards those CPU-computed vertex colors; it does not yet implement independent per-fragment PBR/normal-map sampling. Lambert, ambient and dynamic-light calculations remain CPU-side to avoid double-lighting. This is a source-level integration; successful platform builds do not validate rendering on a real Core Profile GPU.
 
 ## Continuous integration
 
@@ -47,7 +47,7 @@ The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm
 - `.github/workflows/windows-ci.yml`: builds Windows x86 and x64 with MSVC/Waf.
 - `.github/workflows/c-cpp.yml`: configures and builds the Linux x64 engine with Waf.
 
-Each workflow checks out this repository and the pinned upstream submodules. Build commands run inside `upstream/xash3d-fwgs`; generated artifacts are uploaded by GitHub Actions.
+Each workflow checks out this repository and the pinned upstream submodules. Build commands run inside `upstream/xash3d-fwgs`; generated artifacts are uploaded by GitHub Actions. Per-branch concurrency keeps an in-progress platform build running instead of cancelling it when a newer commit is pushed.
 
 ## Modernization roadmap
 
@@ -76,7 +76,8 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
   - [ ] Verify VAO-owned element-buffer and attribute state across renderer passes.
   - [ ] Verify shader, buffer and VAO creation/deletion with a current context, including context recreation/loss.
   - [ ] Verify program, active texture, texture bindings, VAO, array-buffer and vertex-attribute restoration.
-- [ ] Complete Studio material parity for diffuse, chrome, alpha, additive, fullbright, remap and translucent render modes before enabling Core Profile draws broadly.
+- [ ] Verify Core Profile parity for diffuse, chrome, alpha-test, additive, fullbright, remap and translucent render modes against the shared CPU material/color path.
+- [ ] Compare normal-map bump lighting and PBR/roughness/specular/gloss reflection output on representative Studio models; decide whether per-fragment material sampling is needed or CPU vertex-color parity is sufficient.
 - [ ] Verify Lambert, ambient-floor and dynamic entity-light parity against the legacy CPU lighting path; preserve vertex-color lighting without double-lighting.
 - [ ] Add/run GPU-backed Core Profile smoke and image-comparison tests on real desktop drivers; compile-only CI is not a substitute.
 - [ ] Port selected XashXT features only after Windows x86/x64, Android ABIs and Linux baseline CI are all green.
