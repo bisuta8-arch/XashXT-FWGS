@@ -39,7 +39,7 @@ If the repository was cloned with `--recurse-submodules`, the extra update comma
 - Android ARM32 (`armeabi-v7a`), ARM64 (`arm64-v8a`) and x86 (32-bit).
 - Linux x86/x64 through the upstream Waf build system; the current Linux CI job is x64.
 
-The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path also mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, then restores the previous unit-0 binding and active texture unit. This is a source-level integration; a successful platform build does not by itself validate rendering on a real Core Profile GPU.
+The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, restores the previous unit-0 binding and active texture unit, and caches/validates required shader uniform locations at initialization instead of querying them for every mesh. This is a source-level integration; a successful platform build does not by itself validate rendering on a real Core Profile GPU.
 
 ## Continuous integration
 
@@ -71,7 +71,7 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
 - [x] Update Android, Windows and Linux CI to build from the pinned source tree.
 - [x] Run and validate the first complete platform builds.
 - [x] Add an opt-in Studio GLSL draw-submission toggle on supported compatibility-profile contexts; retain the legacy renderer by default.
-- [x] Add an initial Core Profile Studio shader, matrix uniforms, streamed VBO/EBO submission, and diffuse-texture binding preservation.
+- [x] Add an initial Core Profile Studio shader, matrix uniforms, streamed VBO/EBO submission, diffuse-texture binding preservation, and cached required uniform locations.
 - [ ] Complete Core Profile Studio state/lifecycle validation, full material and lighting parity, and runtime tests on real GPUs.
 - [ ] Port selected XashXT features after the baseline builds are clean.
 
