@@ -54,19 +54,19 @@ jobs:
           export GITHUB_WORKSPACE="$PWD"
           bash scripts/gha/build_android.sh
 
-      - name: Verify 32-bit Android ABIs
+      - name: Verify Android ABIs
         shell: bash
         run: |
           apk="upstream/xash3d-fwgs/artifacts/xash3d-fwgs-android.apk"
           test -f "$apk"
           apk_entries="$(unzip -Z1 "$apk")"
-          for abi in armeabi-v7a x86; do
+          for abi in armeabi-v7a arm64-v8a x86; do
             if ! grep -q "^lib/$abi/" <<< "$apk_entries"; then
               echo "::error::APK is missing 32-bit ABI: $abi"
               exit 1
             fi
           done
-          echo "Verified Android 32-bit ABIs: armeabi-v7a, x86"
+          echo "Verified Android ABIs: armeabi-v7a, arm64-v8a, x86"
 
       - name: Upload Android artifacts
         uses: actions/upload-artifact@v7
