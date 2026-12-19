@@ -62,7 +62,7 @@ jobs:
           apk_entries="$(unzip -Z1 "$apk")"
           for abi in armeabi-v7a arm64-v8a x86; do
             if ! grep -q "^lib/$abi/" <<< "$apk_entries"; then
-              echo "::error::APK is missing 32-bit ABI: $abi"
+              echo "::error::APK is missing required ABI: $abi"
               exit 1
             fi
           done
