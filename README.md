@@ -19,7 +19,7 @@ XashXT-FWGS/
 
 - Repository: https://github.com/bisuta8-arch/xash3d-fwgs
 - Upstream maintenance branch: `fix/studio-core-texture-state`
-- Pinned commit: `13d24f201d4b5209d4c971ee8c34c3e5b6ec5960`
+- Pinned commit: `656df5e1499093e7a0e55698bec6287bdcf548d1`
 
 The upstream source is connected at `upstream/xash3d-fwgs` as a Git submodule. This preserves the upstream repository history and its own submodule graph rather than copying a ZIP archive. GitHub Actions checks out the pinned source recursively before building.
 
@@ -39,7 +39,7 @@ If the repository was cloned with `--recurse-submodules`, the extra update comma
 - Android ARM32 (`armeabi-v7a`), ARM64 (`arm64-v8a`) and x86 (32-bit).
 - Linux x86/x64 through the upstream Waf build system; the current Linux CI job is x64.
 
-The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, restores the previous unit-0 binding and active texture unit, and caches/validates required shader uniform locations at initialization. The Studio mesh submission path checks submodel limits, vertex/index capacities, triangle counts and per-mesh index ranges before drawing. The Studio material system currently loads and samples normal, PBR, roughness, specular and gloss images on the CPU; bump-normal lighting and material reflection terms are folded into the per-vertex color array shared by the legacy and Core submission paths. The Core shader currently samples only the diffuse texture and forwards those CPU-computed vertex colors; it does not yet implement independent per-fragment PBR/normal-map sampling. Lambert, ambient and dynamic-light calculations remain CPU-side to avoid double-lighting. This is a source-level integration; successful platform builds do not validate rendering on a real Core Profile GPU.
+The upstream Android Gradle configuration currently declares `armeabi-v7a`, `arm64-v8a` and `x86` ABI filters. Android CI checks that all three declared ABIs are present in the generated APK. The Studio Core Profile draw path mirrors the material's active diffuse-texture binding to texture unit 0 for sampling, restores the previous unit-0 binding and active texture unit, and caches/validates required shader uniform locations at initialization. The Studio mesh submission path checks submodel limits, vertex/index capacities, triangle counts and per-mesh index ranges before drawing. The Studio material system currently loads and samples normal, PBR, roughness, specular and gloss images on the CPU; bump-normal lighting and material reflection terms are folded into the per-vertex color array shared by the legacy and Core submission paths. The Core shader currently samples only the diffuse texture and forwards those CPU-computed vertex colors; it does not yet implement independent per-fragment PBR/normal-map sampling. Masked Studio materials use a GLSL fragment discard at the legacy alpha threshold (0.5), while compatibility contexts retain fixed-function alpha testing. Lambert, ambient and dynamic-light calculations remain CPU-side to avoid double-lighting. This is a source-level integration; successful platform builds do not validate rendering on a real Core Profile GPU.
 
 ## Continuous integration
 
@@ -72,6 +72,7 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
 - [x] Run and validate the first complete platform builds.
 - [x] Add an opt-in Studio GLSL draw-submission toggle on supported compatibility-profile contexts; retain the legacy renderer by default.
 - [x] Add an initial Core Profile Studio shader, matrix uniforms, streamed VBO/EBO submission, diffuse-texture binding preservation, cached required uniform locations, Studio mesh buffer-capacity guards, and per-mesh index-range validation.
+- [x] Move masked-material alpha testing into the GLSL 330 fragment shader and avoid removed fixed-function alpha-test/texture-environment/shading-model calls in the Core path.
 - [ ] Complete Core Profile Studio state/lifecycle validation:
   - [ ] Verify VAO-owned element-buffer and attribute state across renderer passes.
   - [ ] Verify shader, buffer and VAO creation/deletion with a current context, including context recreation/loss.
