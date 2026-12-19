@@ -71,7 +71,7 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
 - [x] Update Android, Windows and Linux CI to build from the pinned source tree.
 - [x] Run and validate the first complete platform builds.
 - [x] Add an opt-in Studio GLSL draw-submission toggle on supported compatibility-profile contexts; retain the legacy renderer by default.
-- [x] Add an initial Core Profile Studio shader, matrix uniforms, streamed VBO/EBO submission, diffuse-texture binding preservation, and cached required uniform locations.
+- [x] Add an initial Core Profile Studio shader, matrix uniforms, streamed VBO/EBO submission, diffuse-texture binding preservation, cached required uniform locations, and Studio mesh buffer-capacity guards.
 - [ ] Complete Core Profile Studio state/lifecycle validation, full material and lighting parity, and runtime tests on real GPUs.
 - [ ] Port selected XashXT features after the baseline builds are clean.
 
