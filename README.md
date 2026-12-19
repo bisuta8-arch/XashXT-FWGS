@@ -19,7 +19,7 @@ XashXT-FWGS/
 
 - Repository: https://github.com/bisuta8-arch/xash3d-fwgs
 - Upstream maintenance branch: `fix/studio-core-texture-state`
-- Pinned commit: `a81e8094892561c23d668bd0731e2827eb536dc7`
+- Pinned commit: `13d24f201d4b5209d4c971ee8c34c3e5b6ec5960`
 
 The upstream source is connected at `upstream/xash3d-fwgs` as a Git submodule. This preserves the upstream repository history and its own submodule graph rather than copying a ZIP archive. GitHub Actions checks out the pinned source recursively before building.
 
@@ -72,8 +72,14 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
 - [x] Run and validate the first complete platform builds.
 - [x] Add an opt-in Studio GLSL draw-submission toggle on supported compatibility-profile contexts; retain the legacy renderer by default.
 - [x] Add an initial Core Profile Studio shader, matrix uniforms, streamed VBO/EBO submission, diffuse-texture binding preservation, cached required uniform locations, Studio mesh buffer-capacity guards, and per-mesh index-range validation.
-- [ ] Complete Core Profile Studio state/lifecycle validation, full material and lighting parity, and runtime tests on real GPUs.
-- [ ] Port selected XashXT features after the baseline builds are clean.
+- [ ] Complete Core Profile Studio state/lifecycle validation:
+  - [ ] Verify VAO-owned element-buffer and attribute state across renderer passes.
+  - [ ] Verify shader, buffer and VAO creation/deletion with a current context, including context recreation/loss.
+  - [ ] Verify program, active texture, texture bindings, VAO, array-buffer and vertex-attribute restoration.
+- [ ] Complete Studio material parity for diffuse, chrome, alpha, additive, fullbright, remap and translucent render modes before enabling Core Profile draws broadly.
+- [ ] Verify Lambert, ambient-floor and dynamic entity-light parity against the legacy CPU lighting path; preserve vertex-color lighting without double-lighting.
+- [ ] Add/run GPU-backed Core Profile smoke and image-comparison tests on real desktop drivers; compile-only CI is not a substitute.
+- [ ] Port selected XashXT features only after Windows x86/x64, Android ABIs and Linux baseline CI are all green.
 
 ### Verified status (2026-12-19)
 
