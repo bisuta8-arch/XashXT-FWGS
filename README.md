@@ -19,7 +19,7 @@ XashXT-FWGS/
 
 - Repository: https://github.com/bisuta8-arch/xash3d-fwgs
 - Branch: `master`
-- Pinned commit: `8fac845704e3b04aff6cc195f482792e5fddac01`
+- Pinned commit: `ff941c1c51fb390df184f9daa3294be64259dc97`
 
 The upstream source is connected at `upstream/xash3d-fwgs` as a Git submodule. This preserves the upstream repository history and its own submodule graph rather than copying a ZIP archive. GitHub Actions checks out the pinned source recursively before building.
 
