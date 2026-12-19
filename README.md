@@ -19,7 +19,7 @@ XashXT-FWGS/
 
 - Repository: https://github.com/bisuta8-arch/xash3d-fwgs
 - Branch: `feature/xashxt-fwgs-studio-glsl`
-- Pinned commit: `fe4d66e74bb155b1e78ceb06dc2b0d2448dcd7e7`
+- Pinned commit: `0f7eaebd6e602c218b7d384a46a000bb1505f10a`
 
 The upstream source is connected at `upstream/xash3d-fwgs` as a Git submodule. This preserves the upstream repository history and its own submodule graph rather than copying a ZIP archive. GitHub Actions checks out the pinned source recursively before building.
 
@@ -71,7 +71,7 @@ Each workflow checks out this repository and the pinned upstream submodules. Bui
 - [x] Update Android, Windows and Linux CI to build from the pinned source tree.
 - [ ] Run and validate the first complete platform builds.
 - [x] Add an opt-in Studio GLSL draw-submission toggle on supported compatibility-profile contexts; retain the legacy renderer by default.
-- [ ] Complete core-profile Studio matrices/material uniforms and validate the GLSL path on real GPUs.
+- [ ] Complete core-profile Studio modern-API shader loading, matrix/material uniforms, VBO/EBO submission, and full VAO/attribute-state restoration; validate the GLSL path on real GPUs.
 - [ ] Port selected XashXT features after the baseline builds are clean.
 
 ## Build-system note
